@@ -104,7 +104,10 @@ void loop() {
         AccelData accelData;    //Sensor data
         GyroData gyroData;
         MagData magData;
-        readIMU(accelData, magData, gyroData);
+        if (!readIMU(accelData, magData, gyroData)) {
+            Serial.println("GY87 magnetometer timeout: skipping invalid sample");
+            return;
+        }
         accelDataCopy(accelData, accelRead);
         gyroDataCopy(gyroData, gyroRead);
         convertMagRawToUT(magData, magRead);

@@ -4,15 +4,22 @@
 /*********************************************************************************/
 //GY-85 settings
 /*********************************************************************************/
+// Select GY87 with -DGY87, or define it before this block.
+#if !defined(GY85) && !defined(GY87)
 #define GY85
+#endif
+#if defined(GY85) && defined(GY87)
+#error "Select exactly one of GY85 and GY87"
+#endif
 #define DISP_CHIP_TEMP // Gyro temperature display
 
 /*********************************************************************************/
 //GY-87 settings
 /*********************************************************************************/
-// #define GY87
 // // #define GY87_CALIB
-// #define QMC5883L_SENSITIVITY QMC5883L_RANGE_8G // Use the sensitivity that matches your sensor's range setting, 8G or 2G
+#ifdef GY87
+#define QMC5883L_SENSITIVITY QMC5883L_RANGE_8G
+#endif // Use the sensitivity that matches your sensor's range setting, 8G or 2G
 // // To calculate a more accurate altitude, enter the correct mean sea-level pressure. For example, if the current pressure is 1019.00 hPa
 // // enter 101900 since we include two decimal places in the integer value
 // #define DISP_ALTITUDE 101900 // in meters

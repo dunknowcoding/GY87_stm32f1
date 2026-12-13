@@ -38,15 +38,18 @@
         magUT.z = rawData.magZ * QMC5883L_SENSITIVITY;
     }
 
-    void readIMU(AccelData& accelEvent, MagData& magEvent, GyroData& gyroEvent) {
+    bool readIMU(AccelData& accelEvent, MagData& magEvent, GyroData& gyroEvent) {
         IMU.update();
         IMU.getMag(&magEvent);
+        const uint32_t started = millis();
         while (!magEvent.magX && !magEvent.magY && !magEvent.magZ) { // wait for valid magnetometer values
+            if (millis() - started >= 100U) return false;
             IMU.update();
             IMU.getMag(&magEvent);
         }
         IMU.getAccel(&accelEvent);
         IMU.getGyro(&gyroEvent);
+        return true;
     }
 
     #ifdef GY87

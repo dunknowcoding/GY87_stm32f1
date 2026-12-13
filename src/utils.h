@@ -79,7 +79,7 @@ struct MagRead {
 #endif
 
 #ifdef GY87
-    void readIMU(AccelData&, MagData&, GyroData&);
+    bool readIMU(AccelData&, MagData&, GyroData&);
 #endif
 
 void convertMagRawToUT(MagData&, MagRead&);
